@@ -5,6 +5,8 @@ import { join } from "node:path";
 // it stops navigating and demotes itself to a very expensive clock.
 // Fresh wording on purpose: no "recalculating", no signal loss, no
 // fastest route - the device quits and blames nobody but itself.
+// Resume pass: the line itself stays byte-identical; only the gate
+// checks below gain one more assertion (single line, no newline).
 const ENTRY =
   "I am no longer your GPS. From here on, I am just a very expensive clock.";
 
@@ -15,6 +17,9 @@ if (ENTRY.length < 1 || ENTRY.length > 200) {
 }
 if (ENTRY.trim().length === 0) {
   throw new Error("entry is only white space");
+}
+if (ENTRY.includes("\n")) {
+  throw new Error("entry must be a single line");
 }
 
 // Output dir comes from the environment; fall back to a sibling "output"
